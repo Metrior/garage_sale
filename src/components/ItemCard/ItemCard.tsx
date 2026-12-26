@@ -9,8 +9,10 @@ import CardMedia from '@mui/material/CardMedia'
 import Skeleton from '@mui/material/Skeleton'
 import Typography from '@mui/material/Typography'
 import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined'
+import { useLanguage } from '../../context/language'
 import type { Item } from '../../types'
 import { imageUrl } from '../../utils/imageUrl'
+import { itemDescription, itemTitle } from '../../utils/itemText'
 import CartToggleButton from '../CartToggleButton'
 import ItemPrice from '../ItemPrice'
 
@@ -26,6 +28,8 @@ interface ItemCardProps {
 
 export default function ItemCard({ item, onOpen, editPath, actions }: ItemCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false)
+  const { language } = useLanguage()
+  const title = itemTitle(item, language)
   const photoCount = item.images.length
 
   const photo = (
@@ -36,7 +40,7 @@ export default function ItemCard({ item, onOpen, editPath, actions }: ItemCardPr
       <CardMedia
         component="img"
         image={imageUrl(item.images[0], 'thumb')}
-        alt={item.title}
+        alt={title}
         loading="lazy"
         // Errors also clear the skeleton so a broken image isn't hidden behind it forever.
         onLoad={() => setImageLoaded(true)}
@@ -72,21 +76,21 @@ export default function ItemCard({ item, onOpen, editPath, actions }: ItemCardPr
   return (
     <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {editPath ? (
-        <CardActionArea component={RouterLink} to={editPath} aria-label={`Edit ${item.title}`} sx={{ position: 'relative' }}>
+        <CardActionArea component={RouterLink} to={editPath} aria-label={`Edit ${title}`} sx={{ position: 'relative' }}>
           {photo}
         </CardActionArea>
       ) : (
-        <CardActionArea onClick={onOpen} aria-label={`View photos of ${item.title}`} sx={{ position: 'relative' }}>
+        <CardActionArea onClick={onOpen} aria-label={`View photos of ${title}`} sx={{ position: 'relative' }}>
           {photo}
         </CardActionArea>
       )}
       <CardContent sx={{ flexGrow: 1 }}>
         <Typography variant="h6" component="h2" sx={{ lineHeight: 1.3 }}>
-          {item.title}
+          {title}
         </Typography>
         <ItemPrice item={item} sx={{ my: 0.5 }} />
         <Typography variant="body2" color="text.secondary">
-          {item.description}
+          {itemDescription(item, language)}
         </Typography>
       </CardContent>
       <CardActions sx={{ p: 2, pt: 0 }}>{actions ?? <CartToggleButton itemId={item.id} fullWidth />}</CardActions>

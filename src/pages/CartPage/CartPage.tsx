@@ -17,12 +17,15 @@ import TelegramIcon from '@mui/icons-material/Telegram'
 import EmptyCart from '../../components/EmptyCart'
 import { SELLER_NAME } from '../../config'
 import { useCart } from '../../context/cart'
+import { useLanguage } from '../../context/language'
 import { formatItemPrice, formatPrice } from '../../utils/formatPrice'
 import { imageUrl } from '../../utils/imageUrl'
+import { itemTitle } from '../../utils/itemText'
 import { buildTelegramCheckoutUrl } from '../../utils/telegram'
 
 export default function CartPage() {
   const { cartItems, total, removeFromCart } = useCart()
+  const { language } = useLanguage()
 
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
@@ -44,16 +47,16 @@ export default function CartPage() {
                 divider={index < cartItems.length - 1}
                 sx={{ py: 2 }}
                 secondaryAction={
-                  <IconButton edge="end" aria-label={`Remove ${item.title}`} onClick={() => removeFromCart(item.id)}>
+                  <IconButton edge="end" aria-label={`Remove ${itemTitle(item, language)}`} onClick={() => removeFromCart(item.id)}>
                     <DeleteOutlinedIcon />
                   </IconButton>
                 }
               >
                 <ListItemAvatar sx={{ mr: 2 }}>
-                  <Avatar variant="rounded" src={imageUrl(item.images[0], 'thumb')} alt={item.title} sx={{ width: 72, height: 72 }} />
+                  <Avatar variant="rounded" src={imageUrl(item.images[0], 'thumb')} alt={itemTitle(item, language)} sx={{ width: 72, height: 72 }} />
                 </ListItemAvatar>
                 <ListItemText
-                  primary={item.title}
+                  primary={itemTitle(item, language)}
                   secondary={formatItemPrice(item)}
                   sx={{ '& .MuiListItemText-primary': { fontWeight: 600 } }}
                 />

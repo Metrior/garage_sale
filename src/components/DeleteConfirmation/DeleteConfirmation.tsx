@@ -8,13 +8,16 @@ import DialogTitle from '@mui/material/DialogTitle'
 import WarningAmberIcon from '@mui/icons-material/WarningAmber'
 import { deleteItem } from '../../api/items'
 import { useItems } from '../../context/items'
+import { useLanguage } from '../../context/language'
 import type { Item } from '../../types'
 import { errorMessage } from '../../utils/errorMessage'
+import { itemTitle } from '../../utils/itemText'
 
 // The content of DeleteItemDialog. It's mounted only while the dialog is open, so the error and busy
 // state reset every time it opens.
 export default function DeleteConfirmation({ item, onClose }: { item: Item; onClose: () => void }) {
   const { reload } = useItems()
+  const { language } = useLanguage()
   const [deleting, setDeleting] = useState(false)
   const [error, setError] = useState('')
   const photoCount = item.images.length
@@ -41,7 +44,7 @@ export default function DeleteConfirmation({ item, onClose }: { item: Item; onCl
       </DialogTitle>
       <DialogContent>
         <DialogContentText id="delete-dialog-description">
-          <strong>“{item.title}”</strong> and its {photoCount} {photoCount === 1 ? 'photo' : 'photos'} will be deleted
+          <strong>“{itemTitle(item, language)}”</strong> and its {photoCount} {photoCount === 1 ? 'photo' : 'photos'} will be deleted
           permanently, and it will disappear from visitors&apos; carts. This can&apos;t be undone.
         </DialogContentText>
         {error && (

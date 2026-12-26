@@ -8,5 +8,5 @@ function normalize(text: string): string {
 export function searchByTitle(items: Item[], query: string): Item[] {
   const needle = normalize(query)
   if (!needle) return items
-  return items.filter((item) => normalize(item.title).includes(needle))
+  return items.filter((item) => [item.title, item.title_en].some((title) => normalize(title).includes(needle)))
 }

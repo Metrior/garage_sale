@@ -33,7 +33,9 @@ export default function ItemForm({ item }: { item?: Item }) {
   const navigate = useNavigate()
   const { reload } = useItems()
   const [title, setTitle] = useState(item?.title ?? '')
+  const [titleEn, setTitleEn] = useState(item?.title_en ?? '')
   const [description, setDescription] = useState(item?.description ?? '')
+  const [descriptionEn, setDescriptionEn] = useState(item?.description_en ?? '')
   const [price, setPrice] = useState(item ? String(item.price) : '')
   const [perItem, setPerItem] = useState(item?.per_item ?? false)
   const [tag, setTag] = useState(item?.tag ?? '')
@@ -95,7 +97,9 @@ export default function ItemForm({ item }: { item?: Item }) {
       setProgress('Saving…')
       const fields: ItemFields = {
         title: title.trim(),
+        title_en: titleEn.trim(),
         description: description.trim(),
+        description_en: descriptionEn.trim(),
         price: Number(price.trim()),
         per_item: perItem,
         tag: tag.trim() || null,
@@ -132,26 +136,50 @@ export default function ItemForm({ item }: { item?: Item }) {
           disabled={saving}
         />
 
-        <TextField
-          label="Title"
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          error={Boolean(shownErrors.title)}
-          helperText={shownErrors.title}
-          disabled={saving}
-          required
-          fullWidth
-        />
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: 'flex-start' }}>
+          <TextField
+            label="Title (Russian)"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            error={Boolean(shownErrors.title)}
+            helperText={shownErrors.title}
+            disabled={saving}
+            required
+            fullWidth
+          />
 
-        <TextField
-          label="Description"
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-          disabled={saving}
-          multiline
-          minRows={3}
-          fullWidth
-        />
+          <TextField
+            label="Title (English)"
+            value={titleEn}
+            onChange={(event) => setTitleEn(event.target.value)}
+            helperText="Leave empty to show the Russian title"
+            disabled={saving}
+            fullWidth
+          />
+        </Stack>
+
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: 'flex-start' }}>
+          <TextField
+            label="Description (Russian)"
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            disabled={saving}
+            multiline
+            minRows={3}
+            fullWidth
+          />
+
+          <TextField
+            label="Description (English)"
+            value={descriptionEn}
+            onChange={(event) => setDescriptionEn(event.target.value)}
+            helperText="Leave empty to show the Russian description"
+            disabled={saving}
+            multiline
+            minRows={3}
+            fullWidth
+          />
+        </Stack>
 
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <TextField

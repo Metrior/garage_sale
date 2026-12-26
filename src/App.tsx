@@ -4,6 +4,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles'
 import { AuthProvider } from './context/auth'
 import { CartProvider } from './context/cart'
 import { ItemsProvider } from './context/items'
+import { LanguageProvider } from './context/language'
 import AdminRoute from './components/AdminRoute'
 import GalleryRoute from './components/GalleryRoute'
 import Header from './components/Header'
@@ -29,27 +30,29 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <AuthProvider>
-        <ItemsProvider>
-          <CartProvider>
-            <HashRouter>
-              <Header />
-              <Routes>
-                <Route element={<GalleryRoute />}>
-                  <Route path="/" element={<GalleryPage />} />
-                  <Route element={<AdminRoute />}>
-                    <Route path="/new" element={<ItemFormPage />} />
-                    <Route path="/edit/:id" element={<ItemFormPage />} />
+      <LanguageProvider>
+        <AuthProvider>
+          <ItemsProvider>
+            <CartProvider>
+              <HashRouter>
+                <Header />
+                <Routes>
+                  <Route element={<GalleryRoute />}>
+                    <Route path="/" element={<GalleryPage />} />
+                    <Route element={<AdminRoute />}>
+                      <Route path="/new" element={<ItemFormPage />} />
+                      <Route path="/edit/:id" element={<ItemFormPage />} />
+                    </Route>
                   </Route>
-                </Route>
-                <Route path="/location" element={<LocationPage />} />
-                <Route path="/cart" element={<CartPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </HashRouter>
-          </CartProvider>
-        </ItemsProvider>
-      </AuthProvider>
+                  <Route path="/location" element={<LocationPage />} />
+                  <Route path="/cart" element={<CartPage />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </HashRouter>
+            </CartProvider>
+          </ItemsProvider>
+        </AuthProvider>
+      </LanguageProvider>
     </ThemeProvider>
   )
 }

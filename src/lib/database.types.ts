@@ -22,34 +22,40 @@ export type Database = {
           booked_by: string | null
           created_at: string
           description: string
+          description_en: string
           id: string
           images: string[]
           per_item: boolean
           price: number
           tag: string | null
           title: string
+          title_en: string
         }
         Insert: {
           booked_by?: string | null
           created_at?: string
           description?: string
+          description_en?: string
           id?: string
           images: string[]
           per_item?: boolean
           price: number
           tag?: string | null
           title: string
+          title_en?: string
         }
         Update: {
           booked_by?: string | null
           created_at?: string
           description?: string
+          description_en?: string
           id?: string
           images?: string[]
           per_item?: boolean
           price?: number
           tag?: string | null
           title?: string
+          title_en?: string
         }
         Relationships: []
       }

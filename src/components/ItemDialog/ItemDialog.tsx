@@ -10,7 +10,9 @@ import CloseIcon from '@mui/icons-material/Close'
 import CartToggleButton from '../CartToggleButton'
 import ItemPrice from '../ItemPrice'
 import PhotoCarousel from '../PhotoCarousel'
+import { useLanguage } from '../../context/language'
 import type { Item } from '../../types'
+import { itemDescription, itemTitle } from '../../utils/itemText'
 
 // `item` stays set while the dialog closes so its content doesn't vanish mid-transition.
 interface ItemDialogProps {
@@ -21,12 +23,14 @@ interface ItemDialogProps {
 
 export default function ItemDialog({ item, open, onClose }: ItemDialogProps) {
   const fullScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'))
+  const { language } = useLanguage()
   if (!item) return null
+  const title = itemTitle(item, language)
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="md" fullScreen={fullScreen} aria-labelledby="item-dialog-title">
       <DialogTitle id="item-dialog-title" sx={{ pr: 7 }}>
-        {item.title}
+        {title}
       </DialogTitle>
       <IconButton aria-label="Close" onClick={onClose} sx={{ position: 'absolute', top: 8, right: 8 }}>
         <CloseIcon />
@@ -35,14 +39,14 @@ export default function ItemDialog({ item, open, onClose }: ItemDialogProps) {
       <PhotoCarousel
         key={item.id}
         images={item.images}
-        title={item.title}
+        title={title}
         sx={{ flexShrink: 0, height: { xs: '55vh', sm: '60vh' } }}
       />
 
       <DialogContent>
         <ItemPrice item={item} sx={{ mb: 1 }} />
         <Typography variant="body1" color="text.secondary">
-          {item.description}
+          {itemDescription(item, language)}
         </Typography>
       </DialogContent>
       <DialogActions sx={{ p: 2, pt: 0 }}>

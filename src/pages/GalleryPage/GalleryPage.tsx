@@ -17,6 +17,7 @@ import SearchField from '../../components/SearchField'
 import SortMenu from '../../components/SortMenu'
 import { useAuth } from '../../context/auth'
 import { useItems } from '../../context/items'
+import { useLanguage } from '../../context/language'
 import { useDebouncedQuery } from '../../hooks/useDebouncedQuery'
 import type { GalleryState, Item } from '../../types'
 import { editItemPath } from '../../utils/itemPaths'
@@ -26,6 +27,7 @@ import { sortItems } from '../../utils/sortItems'
 export default function GalleryPage() {
   const { items, status } = useItems()
   const { isAdmin } = useAuth()
+  const { language } = useLanguage()
   const { query, setQuery, sort, setSort, bookedOnly, setBookedOnly } = useOutletContext<GalleryState>()
   const [dialogItem, setDialogItem] = useState<Item | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -35,9 +37,9 @@ export default function GalleryPage() {
   // The filter stays set if the admin logs out, but only applies while they're logged in.
   const showBookedOnly = isAdmin && bookedOnly
   const visibleItems = useMemo(() => {
-    const found = searchByTitle(sortItems(items, sort), searchQuery)
+    const found = searchByTitle(sortItems(items, sort, language), searchQuery)
     return showBookedOnly ? found.filter((item) => item.booked_by) : found
-  }, [items, sort, searchQuery, showBookedOnly])
+  }, [items, sort, language, searchQuery, showBookedOnly])
   const trimmedQuery = searchQuery.trim()
 
   const openItem = (item: Item) => {
